@@ -55,7 +55,7 @@ export function ScreenShowcase({ data }: { data: ImageShowcase }) {
                     onClick={() => setI(k)}
                     className={clsx(
                       "h-9 shrink-0 whitespace-nowrap rounded-xl px-3.5 text-[13px] transition-colors",
-                      k === i ? "bg-[#ecebf2] text-[#0b0b10]" : "bg-white/[0.05] text-[#b9b7c8] ring-1 ring-white/10 hover:text-white"
+                      k === i ? "bg-[#ecebf2] text-[#1c1b1a]" : "bg-white/[0.05] text-[#b9b7c8] ring-1 ring-white/10 hover:text-white"
                     )}
                   >
                     {x.card.title.en}
@@ -73,7 +73,7 @@ export function ScreenShowcase({ data }: { data: ImageShowcase }) {
               type="button"
               aria-pressed={theme === t}
               onClick={() => setTheme(t)}
-              className={clsx("h-8 rounded-lg px-3 font-mono text-[11.5px] capitalize", theme === t ? "bg-[#ecebf2] text-[#0b0b10]" : "text-[#b9b7c8] hover:text-white")}
+              className={clsx("h-8 rounded-lg px-3 font-mono text-[11.5px] capitalize", theme === t ? "bg-[#ecebf2] text-[#1c1b1a]" : "text-[#b9b7c8] hover:text-white")}
             >
               {t}
             </button>
@@ -83,7 +83,7 @@ export function ScreenShowcase({ data }: { data: ImageShowcase }) {
       </div>
 
       {/* the stage: the desktop screen; the app's sidebar stays put while the page scrolls */}
-      <div className="relative mt-6 overflow-hidden rounded-3xl bg-gradient-to-b from-[#1a1926] to-[#111019] px-4 pb-6 pt-8 ring-1 ring-white/10 md:px-10 md:pb-10 md:pt-12">
+      <div className="relative mt-6 overflow-hidden rounded-3xl bg-gradient-to-b from-[#252422] to-[#171615] px-4 pb-6 pt-8 ring-1 ring-white/10 md:px-10 md:pb-10 md:pt-12">
         {deskSrc && (
           <figure className="mx-auto max-w-[980px]">
             <div className="rounded-[14px] bg-[#0c0c12] p-[1.2%] shadow-[0_40px_80px_-30px_rgba(0,0,0,0.8)] ring-1 ring-white/15">
