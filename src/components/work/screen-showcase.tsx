@@ -35,6 +35,7 @@ export function ScreenShowcase({ data }: { data: ImageShowcase }) {
     return () => ro.disconnect();
   }, []);
 
+  const hasThemes = items.some((x) => x.card.desktop && x.card.desktop.light !== x.card.desktop.dark);
   const deskSrc = cur.card.desktop?.[theme];
 
   return (
@@ -64,6 +65,7 @@ export function ScreenShowcase({ data }: { data: ImageShowcase }) {
             </div>
           ))}
         </div>
+        {hasThemes && (
         <div role="group" aria-label="Theme" className="flex rounded-xl bg-white/[0.05] p-1 ring-1 ring-white/10">
           {(["light", "dark"] as const).map((t) => (
             <button
@@ -77,6 +79,7 @@ export function ScreenShowcase({ data }: { data: ImageShowcase }) {
             </button>
           ))}
         </div>
+        )}
       </div>
 
       {/* the stage: the desktop screen; the app's sidebar stays put while the page scrolls */}

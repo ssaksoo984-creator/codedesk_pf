@@ -1,4 +1,5 @@
 import { KARTS_IMAGE_SHOWCASE } from "./karts-showcase";
+import { MOFA_IMAGE_SHOWCASE } from "./mofa-showcase";
 import { RECENT_PROJECTS } from "./work-projects-recent";
 
 interface Copy {
@@ -112,7 +113,7 @@ export interface DesignGuide {
   panels: GuidePanel[];
 }
 
-interface ShowcaseImagePair {
+export interface ShowcaseImagePair {
   light: string;
   dark: string;
 }
@@ -122,7 +123,7 @@ export interface ShowcaseCard {
   /** Omitted for screens with no desktop version — the Desktop/Mobile tab
    * hides itself rather than rendering disabled. */
   desktop?: ShowcaseImagePair;
-  mobile: ShowcaseImagePair;
+  mobile?: ShowcaseImagePair;
   /** Width in source pixels (of a 1920-wide screenshot) of the app's left
    * sidebar, which stays put while the rest of the screen scrolls. */
   fixedLeft?: number;
@@ -412,6 +413,7 @@ export const WORK_PROJECTS: WorkProject[] = [
     ],
     cover: "/media/covers/02.webp",
     image: "/media/home_work/Foreign%20Affairs/Foreign-Affairs_thum.png",
+    imageShowcase: MOFA_IMAGE_SHOWCASE,
     designGuide: {
       panels: [
         {
