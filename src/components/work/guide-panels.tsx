@@ -39,9 +39,9 @@ export function GuidePanels({ project, showImages }: { project: WorkProject; sho
   const panels = project.designGuide?.panels ?? [];
   if (!panels.length) return null;
   return (
-    <section className="mt-20">
+    <section className="mt-24 md:mt-32">
       <h2 className="font-mono text-[12px] text-[#8d8aa6]">Design notes</h2>
-      <div className="mt-6 grid gap-14">
+      <div className="mt-6 grid gap-16 md:gap-20">
         {panels.map((p, k) => {
           const imgs = showImages ? panelImages(p) : [];
           return (

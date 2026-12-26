@@ -35,8 +35,8 @@ export default async function ProjectPage({ params }: { params: Promise<{ id: st
   ];
 
   return (
-    <main className="min-h-svh bg-[#0b0b10] text-[#ecebf2]">
-      <div className="mx-auto max-w-[1120px] px-5 pb-24 pt-6 md:px-8 md:pt-8">
+    <main className="min-h-svh overflow-x-clip bg-[#1c1b1a] text-[#ecebf2]">
+      <div className="mx-auto max-w-[1040px] px-6 pb-28 pt-6 md:px-16 md:pt-8">
         <nav className="flex items-center justify-between gap-4 font-mono text-[12px] text-[#8d8aa6]">
           <Link href="/#portfolio" className="rounded-xl border border-white/10 px-3 py-2 text-[#ecebf2] hover:border-white/40">
             ← Database
@@ -46,12 +46,13 @@ export default async function ProjectPage({ params }: { params: Promise<{ id: st
           </span>
         </nav>
 
-        <header className="mt-14 md:mt-20">
+        <header className="mt-16 md:mt-24">
           <p className="font-mono text-[12px] text-[#8d8aa6]">{p.category.en}</p>
           <h1 className="mt-3 text-[44px] font-medium leading-[1] tracking-[-0.045em] md:text-[76px]">{p.title.en}</h1>
           {p.description && <p className="mt-6 max-w-[64ch] text-[17px] leading-[1.7] text-[#b9b7c8]">{p.description.en}</p>}
         </header>
 
+        {(p.client || p.year || p.stage || p.roles?.length || p.skills?.length) && (
         <dl className="mt-10 grid gap-6 border-y border-white/10 py-6 text-[14px] sm:grid-cols-2 md:grid-cols-4">
           {p.client && (
             <div>
@@ -79,7 +80,14 @@ export default async function ProjectPage({ params }: { params: Promise<{ id: st
               </dd>
             </div>
           ) : null}
+          {p.skills?.length ? (
+            <div>
+              <dt className="font-mono text-[11px] text-[#8d8aa6]">Tools</dt>
+              <dd className="mt-1">{p.skills.join(" · ")}</dd>
+            </div>
+          ) : null}
         </dl>
+        )}
 
         {links.length > 0 && (
           <p className="mt-6 flex flex-wrap gap-2">
@@ -102,7 +110,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ id: st
           <img src={p.cover ?? p.image} alt="" className="mt-12 block w-full rounded-2xl border border-white/10" />
         )}
 
-        <div className="mt-16 grid gap-12 md:grid-cols-2 md:gap-16">
+        <div className="mt-20 grid gap-12 md:mt-28 md:grid-cols-2 md:gap-16">
           {p.situation && (
             <section>
               <h2 className="font-mono text-[12px] text-[#8d8aa6]">The problem</h2>
@@ -118,21 +126,21 @@ export default async function ProjectPage({ params }: { params: Promise<{ id: st
         </div>
 
         {p.process && (
-          <section className="mt-16 max-w-[72ch]">
+          <section className="mt-20 max-w-[72ch] md:mt-28">
             <h2 className="font-mono text-[12px] text-[#8d8aa6]">Designer&apos;s note</h2>
             <p className="mt-3 text-[17px] leading-[1.75]">{p.process.en}</p>
           </section>
         )}
 
         {p.imageShowcase && (
-          <section className="mt-20">
+          <section className="mt-24 md:mt-32">
             <h2 className="mb-6 font-mono text-[12px] text-[#8d8aa6]">Screens</h2>
             <ScreenShowcase data={p.imageShowcase} />
           </section>
         )}
 
         {p.layoutReveal && (
-          <section className="mt-20">
+          <section className="mt-24 md:mt-32">
             <h2 className="mb-6 font-mono text-[12px] text-[#8d8aa6]">From layout to design</h2>
             <LayoutReveal data={p.layoutReveal} />
             {p.url && (
@@ -140,7 +148,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ id: st
                 href={p.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-8 inline-flex h-12 items-center gap-2 rounded-xl bg-[#ecebf2] px-5 text-[15px] font-medium text-[#0b0b10] hover:bg-white"
+                className="mt-8 inline-flex h-12 items-center gap-2 rounded-xl bg-[#ecebf2] px-5 text-[15px] font-medium text-[#1c1b1a] hover:bg-white"
               >
                 Visit the site ↗
               </a>
@@ -151,7 +159,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ id: st
         <GuidePanels project={p} showImages={!p.imageShowcase && !p.layoutReveal} />
 
         {!p.imageShowcase && !p.layoutReveal && !p.designGuide?.panels.length && images.length > 0 && (
-          <section className="mt-20">
+          <section className="mt-24 md:mt-32">
             <h2 className="font-mono text-[12px] text-[#8d8aa6]">Screens</h2>
             <div className="mt-6 grid gap-x-6 gap-y-10 md:grid-cols-2">
               {images.map((im, k) => (
@@ -166,13 +174,13 @@ export default async function ProjectPage({ params }: { params: Promise<{ id: st
         )}
 
         {p.reflection && (
-          <section className="mt-20 rounded-2xl border border-white/10 bg-white/[0.03] p-6 md:p-10">
+          <section className="mt-24 rounded-3xl border border-white/10 bg-white/[0.03] p-6 md:mt-32 md:p-10">
             <h2 className="font-mono text-[12px] text-[#8d8aa6]">Looking back</h2>
             <p className="mt-3 text-[20px] leading-[1.55] tracking-[-0.01em] md:text-[24px]">{p.reflection.en}</p>
           </section>
         )}
 
-        <nav className="mt-20 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-8">
+        <nav className="mt-24 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-8">
           <Link href="/#portfolio" className="font-mono text-[12px] text-[#8d8aa6] hover:text-white">
             ← Back to the database
           </Link>
