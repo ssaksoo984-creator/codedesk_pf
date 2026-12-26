@@ -10,7 +10,10 @@ export function projectImages(p: WorkProject): { src: string; caption?: string }
   const main = p.imageShowcase?.main.desktop?.light;
   if (main) push(main, p.imageShowcase?.main.title);
   for (const panel of p.designGuide?.panels ?? []) {
-    for (const im of panel.images ?? []) if (!im.video) push(im.src, im.caption);
+    // a lone phone shot reads as a stray: keep mobile shots only when there are several
+    const imgs = panel.images ?? [];
+    const phones = imgs.filter((im) => im.device === "mobile").length;
+    for (const im of imgs) if (!im.video && (im.device !== "mobile" || phones > 1)) push(im.src, im.caption);
     if (panel.responsive) push(panel.responsive.desktop.src, panel.responsive.desktop.caption);
     if (panel.compare) {
       push(panel.compare.left.src, panel.compare.left.caption);

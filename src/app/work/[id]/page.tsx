@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { ALL_PROJECTS } from "@/components/portfolio/db-data";
 import { projectImages } from "@/lib/project-images";
 import { TaleCase } from "@/components/case/tale-case";
+import { ScreenShowcase } from "@/components/work/screen-showcase";
 
 export function generateStaticParams() {
   return ALL_PROJECTS.map((x) => ({ id: x.project.index }));
@@ -114,7 +115,14 @@ export default async function ProjectPage({ params }: { params: Promise<{ id: st
           )}
         </div>
 
-        {images.length > 0 && (
+        {p.imageShowcase && (
+          <section className="mt-20">
+            <h2 className="mb-6 font-mono text-[12px] text-[#8d8aa6]">Screens</h2>
+            <ScreenShowcase data={p.imageShowcase} />
+          </section>
+        )}
+
+        {!p.imageShowcase && images.length > 0 && (
           <section className="mt-20">
             <h2 className="font-mono text-[12px] text-[#8d8aa6]">Screens</h2>
             <div className="mt-6 grid gap-x-6 gap-y-10 md:grid-cols-2">
