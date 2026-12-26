@@ -123,6 +123,9 @@ export interface ShowcaseCard {
    * hides itself rather than rendering disabled. */
   desktop?: ShowcaseImagePair;
   mobile: ShowcaseImagePair;
+  /** Width in source pixels (of a 1920-wide screenshot) of the app's left
+   * sidebar, which stays put while the rest of the screen scrolls. */
+  fixedLeft?: number;
 }
 
 export interface ShowcaseGroup {
