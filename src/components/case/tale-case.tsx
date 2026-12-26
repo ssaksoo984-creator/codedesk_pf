@@ -7,7 +7,7 @@ import clsx from "clsx";
 import { BeforeAfter, BillboardLumi, DesktopVideo, FlowChart, HeroStage, Lumi, LogoDraw, LumiPlayground, OldFlow, StageShow } from "./tale-parts";
 
 /** Where “Open the website” points. */
-const SITE_URL = "#";
+const SITE_URL = "https://talestudio.art/";
 
 const BI = "/media/tale/bi/";
 
