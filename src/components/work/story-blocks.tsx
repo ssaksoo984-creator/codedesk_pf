@@ -1,5 +1,6 @@
 import clsx from "clsx";
 import type { WorkProject } from "@/lib/work-content";
+import { ShotTabs } from "./shot-tabs";
 
 /**
  * A project's story sections, as written in its case data: lead line, body,
@@ -88,22 +89,19 @@ export function StoryBlocks({ project, showImages, skipVideo }: { project: WorkP
                 </div>
               )}
 
-              {imgs.length > 0 && (
-                <div className={clsx("mt-6 grid gap-5", imgs.length > 1 && (b.columns === 3 ? "md:grid-cols-3" : b.columns === 4 ? "md:grid-cols-4" : b.columns === 1 ? "" : "md:grid-cols-2"))}>
-                  {imgs.map((im) => (
-                    <figure key={im.src}>
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
-                        src={im.src}
-                        alt={im.caption?.en ?? ""}
-                        loading="lazy"
-                        className={clsx("block w-full rounded-xl border border-white/10", im.fit === "contain" ? "object-contain p-4" : "object-cover")}
-                        style={im.bg ? { background: im.bg } : undefined}
-                      />
-                      {im.caption && <figcaption className="mt-2 font-mono text-[11.5px] text-[#8d8aa6]">{im.caption.en}</figcaption>}
-                    </figure>
-                  ))}
-                </div>
+              {imgs.length > 1 && <ShotTabs shots={imgs.map((im) => ({ src: im.src, caption: im.caption?.en, fit: im.fit, bg: im.bg }))} />}
+              {imgs.length === 1 && (
+                <figure className="mt-6">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={imgs[0].src}
+                    alt={imgs[0].caption?.en ?? ""}
+                    loading="lazy"
+                    className={clsx("mx-auto block max-h-[78svh] w-auto max-w-full rounded-xl border border-white/10", imgs[0].fit === "contain" && "p-4")}
+                    style={imgs[0].bg ? { background: imgs[0].bg } : undefined}
+                  />
+                  {imgs[0].caption && <figcaption className="mt-2 font-mono text-[11.5px] text-[#8d8aa6]">{imgs[0].caption.en}</figcaption>}
+                </figure>
               )}
             </article>
           );

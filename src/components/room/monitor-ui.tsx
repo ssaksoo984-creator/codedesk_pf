@@ -10,9 +10,9 @@ export const MONITOR = { w: 1418, h: 800 };
 // Kept light on purpose (no project data in the room's bundle); mirrors
 // STACKS in portfolio/db-data.ts.
 const STACKS = [
-  { id: "systems", name: "Systems & tools", color: "#8B6CFF", count: 3 },
+  { id: "systems", name: "Systems & tools", color: "#8B6CFF", count: 4 },
   { id: "public", name: "Public & culture", color: "#3E9BE0", count: 2 },
-  { id: "brand", name: "Brand & identity", color: "#F2A33A", count: 2 },
+  { id: "brand", name: "Brand & identity", color: "#F2A33A", count: 1 },
   { id: "business", name: "Business websites", color: "#E8606F", count: 3 },
 ];
 

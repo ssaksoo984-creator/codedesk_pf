@@ -13,9 +13,9 @@ const pick = (ids: string[]) =>
   ids.map((id) => VISIBLE_WORK_PROJECTS.find((p) => p.index === id)).filter((p): p is WorkProject => Boolean(p));
 
 export const STACKS: Stack[] = [
-  { id: "systems", name: "Systems & tools", color: "#8B6CFF", projects: pick(["09", "02", "04"]) },
+  { id: "systems", name: "Systems & tools", color: "#8B6CFF", projects: pick(["09", "10", "02", "04"]) },
   { id: "public", name: "Public & culture", color: "#3E9BE0", projects: pick(["06", "03"]) },
-  { id: "brand", name: "Brand & identity", color: "#F2A33A", projects: pick(["10", "11"]) },
+  { id: "brand", name: "Brand & identity", color: "#F2A33A", projects: pick(["11"]) },
   { id: "business", name: "Business websites", color: "#E8606F", projects: pick(["01", "05", "07"]) },
 ];
 
