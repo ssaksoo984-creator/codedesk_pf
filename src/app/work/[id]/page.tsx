@@ -7,6 +7,7 @@ import { TaleCase } from "@/components/case/tale-case";
 import { ScreenShowcase } from "@/components/work/screen-showcase";
 import { LayoutReveal } from "@/components/work/layout-reveal";
 import { GuidePanels } from "@/components/work/guide-panels";
+import { StoryBlocks } from "@/components/work/story-blocks";
 
 export function generateStaticParams() {
   return ALL_PROJECTS.map((x) => ({ id: x.project.index }));
@@ -29,6 +30,8 @@ export default async function ProjectPage({ params }: { params: Promise<{ id: st
   const { project: p, stack } = ALL_PROJECTS[i];
   const next = ALL_PROJECTS[(i + 1) % ALL_PROJECTS.length].project;
   const images = projectImages(p).slice(0, 10);
+  // With the screens left out, the project's film takes the cover's place.
+  const heroFilm = p.hideScreens ? p.story?.find((b) => b.video)?.video : undefined;
   const links = [
     ...(p.url ? [{ label: "Visit the site", href: p.url }] : []),
     ...(p.links ?? []).map((l) => ({ label: l.label.en, href: l.urlEn ?? l.url })),
@@ -105,9 +108,16 @@ export default async function ProjectPage({ params }: { params: Promise<{ id: st
           </p>
         )}
 
-        {(p.cover ?? p.image) && (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={p.cover ?? p.image} alt="" className="mt-12 block w-full rounded-2xl border border-white/10" />
+        {heroFilm ? (
+          <figure className="mt-12">
+            <video src={heroFilm.src} poster={heroFilm.poster} controls playsInline muted autoPlay loop preload="metadata" className="block w-full rounded-2xl border border-white/10 bg-black" />
+            {heroFilm.caption && <figcaption className="mt-2 font-mono text-[11.5px] text-[#8d8aa6]">{heroFilm.caption.en}</figcaption>}
+          </figure>
+        ) : (
+          (p.cover ?? p.image) && (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={p.cover ?? p.image} alt="" className="mt-12 block w-full rounded-2xl border border-white/10" />
+          )
         )}
 
         <div className="mt-20 grid gap-12 md:mt-28 md:grid-cols-2 md:gap-16">
@@ -156,9 +166,10 @@ export default async function ProjectPage({ params }: { params: Promise<{ id: st
           </section>
         )}
 
-        <GuidePanels project={p} showImages={!p.imageShowcase && !p.layoutReveal} />
+        <GuidePanels project={p} showImages={!p.imageShowcase && !p.layoutReveal && !p.hideScreens} />
+        <StoryBlocks project={p} showImages={!p.hideScreens} skipVideo={heroFilm?.src} />
 
-        {!p.imageShowcase && !p.layoutReveal && !p.designGuide?.panels.length && images.length > 0 && (
+        {!p.imageShowcase && !p.layoutReveal && !p.hideScreens && !p.designGuide?.panels.length && !p.story?.length && images.length > 0 && (
           <section className="mt-24 md:mt-32">
             <h2 className="font-mono text-[12px] text-[#8d8aa6]">Screens</h2>
             <div className="mt-6 grid gap-x-6 gap-y-10 md:grid-cols-2">
