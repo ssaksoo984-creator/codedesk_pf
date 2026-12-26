@@ -350,3 +350,19 @@ lumi-persona:defined > .lumi-fallback { display: none; }
 .screen-scroll::-webkit-scrollbar-thumb { background: rgba(120, 120, 140, 0.5); border-radius: 3px; }
 /* Library: the chosen book opens */
 @keyframes book-open { from { opacity: 0; transform: translateX(-10px); } }
+/* Project page: the layout is drawn, then the design fills in (11 s loop, restarted from JS) */
+.lr-block rect { stroke-dashoffset: 1; animation: lr-draw 1.1s ease-out forwards; animation-delay: inherit; }
+.lr-block { opacity: 0; animation: lr-in 0.4s ease-out forwards; }
+.lr-block text { opacity: 0; animation: lr-in 0.5s ease-out forwards; animation-delay: inherit; }
+@keyframes lr-draw { to { stroke-dashoffset: 0; } }
+@keyframes lr-in { to { opacity: 1; } }
+.lr-design { clip-path: inset(0 0 100% 0); animation: lr-fill 3.6s cubic-bezier(0.5, 0, 0.3, 1) 3.2s forwards; }
+@keyframes lr-fill { to { clip-path: inset(0 0 0 0); } }
+.lr-scan { top: 0; opacity: 0; animation: lr-scan 3.6s cubic-bezier(0.5, 0, 0.3, 1) 3.2s forwards; }
+@keyframes lr-scan { 0% { top: 0; opacity: 1; } 96% { top: 100%; opacity: 1; } 100% { top: 100%; opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .lr-block, .lr-block text { animation: none; opacity: 1; }
+  .lr-block rect { animation: none; stroke-dashoffset: 0; }
+  .lr-design { animation: none; clip-path: none; }
+  .lr-scan { display: none; }
+}

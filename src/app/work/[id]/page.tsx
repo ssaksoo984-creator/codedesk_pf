@@ -5,6 +5,8 @@ import { ALL_PROJECTS } from "@/components/portfolio/db-data";
 import { projectImages } from "@/lib/project-images";
 import { TaleCase } from "@/components/case/tale-case";
 import { ScreenShowcase } from "@/components/work/screen-showcase";
+import { LayoutReveal } from "@/components/work/layout-reveal";
+import { GuidePanels } from "@/components/work/guide-panels";
 
 export function generateStaticParams() {
   return ALL_PROJECTS.map((x) => ({ id: x.project.index }));
@@ -115,6 +117,13 @@ export default async function ProjectPage({ params }: { params: Promise<{ id: st
           )}
         </div>
 
+        {p.process && (
+          <section className="mt-16 max-w-[72ch]">
+            <h2 className="font-mono text-[12px] text-[#8d8aa6]">Designer&apos;s note</h2>
+            <p className="mt-3 text-[17px] leading-[1.75]">{p.process.en}</p>
+          </section>
+        )}
+
         {p.imageShowcase && (
           <section className="mt-20">
             <h2 className="mb-6 font-mono text-[12px] text-[#8d8aa6]">Screens</h2>
@@ -122,7 +131,26 @@ export default async function ProjectPage({ params }: { params: Promise<{ id: st
           </section>
         )}
 
-        {!p.imageShowcase && images.length > 0 && (
+        {p.layoutReveal && (
+          <section className="mt-20">
+            <h2 className="mb-6 font-mono text-[12px] text-[#8d8aa6]">From layout to design</h2>
+            <LayoutReveal data={p.layoutReveal} />
+            {p.url && (
+              <a
+                href={p.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-8 inline-flex h-12 items-center gap-2 rounded-xl bg-[#ecebf2] px-5 text-[15px] font-medium text-[#0b0b10] hover:bg-white"
+              >
+                Visit the site ↗
+              </a>
+            )}
+          </section>
+        )}
+
+        <GuidePanels project={p} showImages={!p.imageShowcase && !p.layoutReveal} />
+
+        {!p.imageShowcase && !p.layoutReveal && !p.designGuide?.panels.length && images.length > 0 && (
           <section className="mt-20">
             <h2 className="font-mono text-[12px] text-[#8d8aa6]">Screens</h2>
             <div className="mt-6 grid gap-x-6 gap-y-10 md:grid-cols-2">

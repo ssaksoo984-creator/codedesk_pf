@@ -181,6 +181,9 @@ export interface WorkProject {
    * layout. Optional: only set for projects with enough captured screens to
    * warrant one. */
   imageShowcase?: ImageShowcase;
+  /** Shows the main page as it was made — wireframe blocks, then the design
+   * fills in — in place of the screenshot list. */
+  layoutReveal?: import("@/components/work/layout-reveal").LayoutRevealData;
   /** STAR case-study framing — Situation & Task / (Action == designGuide,
    * nested as its own sub-tabs) / Reflection, shown as top-level tabs on
    * the detail page. Optional: only set for projects documented this way;
@@ -1308,6 +1311,30 @@ export const WORK_PROJECTS: WorkProject[] = [
     cover: "/media/covers/06.webp",
     image: "/media/home_work/national-museum/national_museum_thum.png",
     url: "https://nmk-next.vercel.app/",
+    layoutReveal: {
+      src: "/media/home_work/national-museum/main-default.png",
+      w: 1920,
+      h: 4338,
+      blocks: [
+        { x: 240, y: 60, w: 1440, h: 80, label: "Header · GNB" },
+        { x: 0, y: 150, w: 1920, h: 740, label: "Main visual", fill: true },
+        { x: 240, y: 900, w: 700, h: 150, label: "Hours · fees" },
+        { x: 980, y: 915, w: 330, h: 130, label: "Directions" },
+        { x: 1350, y: 915, w: 330, h: 130, label: "Booking" },
+        { x: 240, y: 1160, w: 300, h: 70, label: "Exhibitions" },
+        { x: 240, y: 1350, w: 330, h: 480, fill: true },
+        { x: 610, y: 1350, w: 330, h: 480, fill: true },
+        { x: 980, y: 1350, w: 330, h: 480, fill: true },
+        { x: 1350, y: 1350, w: 330, h: 480, fill: true },
+        { x: 240, y: 2120, w: 700, h: 640, label: "Notices" },
+        { x: 980, y: 2120, w: 700, h: 300, label: "Online exhibition" },
+        { x: 980, y: 2460, w: 700, h: 300, label: "Pop-up zone" },
+        { x: 240, y: 2920, w: 500, h: 70, label: "Education · events" },
+        { x: 240, y: 3125, w: 700, h: 480, fill: true },
+        { x: 980, y: 3125, w: 700, h: 480, fill: true },
+        { x: 0, y: 3850, w: 1920, h: 488, label: "Footer" },
+      ],
+    },
     designGuide: {
       panels: [
         {
