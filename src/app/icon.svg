@@ -1,1 +1,28 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="6" fill="#F4F3EE"/><rect x="6" y="9" width="20" height="15" fill="#243DE5" transform="rotate(-6 16 16.5)"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- CodeDesk: the night workroom's monitor, glowing, a cursor waiting -->
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="38%" r="70%">
+      <stop offset="0" stop-color="#241a4a"/>
+      <stop offset="1" stop-color="#0a0913"/>
+    </radialGradient>
+    <linearGradient id="screen" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8b6cff"/>
+      <stop offset="1" stop-color="#3b2fa6"/>
+    </linearGradient>
+    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="3"/>
+    </filter>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#bg)"/>
+  <!-- glow behind the screen -->
+  <rect x="13" y="15" width="38" height="26" rx="5" fill="#8b6cff" opacity=".55" filter="url(#glow)"/>
+  <!-- monitor -->
+  <rect x="11" y="13" width="42" height="30" rx="6" fill="#15122b" stroke="#b9a8ff" stroke-width="2"/>
+  <rect x="15" y="17" width="34" height="22" rx="3" fill="url(#screen)"/>
+  <!-- prompt and cursor -->
+  <path d="M20 24l5 4-5 4" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="29" y="30" width="10" height="3" rx="1.5" fill="#5ef2d2"/>
+  <!-- stand -->
+  <path d="M28 43v6M36 43v6" stroke="#b9a8ff" stroke-width="2" stroke-linecap="round"/>
+  <rect x="22" y="48.5" width="20" height="3" rx="1.5" fill="#b9a8ff"/>
+</svg>
