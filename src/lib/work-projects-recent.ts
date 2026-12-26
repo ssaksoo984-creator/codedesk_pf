@@ -381,6 +381,7 @@ export const RECENT_PROJECTS: WorkProject[] = [
       { label: { ko: "브랜드 영상", en: "Brand film" }, value: { ko: "기획 · AI 영상 제작 · 편집", en: "Concept, AI generation & edit" } },
     ],
     video: "/media/home_work/1am/brand-film-loop.mp4",
+    hideScreens: true,
     url: "https://1amvape.com/",
     cover: "/media/covers/11.webp",
     description: {

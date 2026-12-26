@@ -211,6 +211,8 @@ export interface WorkProject {
   /** Free-form case-study sections for projects not documented in the
    * Design Guide format (brand work, character work, flows). */
   story?: StoryBlock[];
+  /** Leave the screenshots out of the project page (e.g. when the film says it all). */
+  hideScreens?: boolean;
 }
 
 export interface StoryImage {
