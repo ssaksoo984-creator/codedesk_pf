@@ -20,7 +20,7 @@ const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));
 
 /** What the hover card says about each object. */
 const SPOT_INFO: Record<SpotId, { color: string; hint: string }> = {
-  library: { color: "#F2A33A", hint: "About · experience · skills" },
+  library: { color: "#F2A33A", hint: "Specs · guides · prototypes" },
   resume: { color: "#5ef2d2", hint: "Résumé · English / 한국어 PDF" },
   portfolio: { color: "#8B6CFF", hint: "4 databases · 10 projects" },
   blog: { color: "#E8606F", hint: "Notes from the projects" },

@@ -21,6 +21,6 @@ export function projectImages(p: WorkProject): { src: string; caption?: string }
     }
   }
   for (const b of p.story ?? []) for (const im of b.images ?? []) push(im.src, im.caption);
-  for (const g of p.imageShowcase?.groups ?? []) for (const c of g.cards) push(c.desktop?.light ?? c.mobile.light, c.title);
+  for (const g of p.imageShowcase?.groups ?? []) for (const c of g.cards) push(c.desktop?.light ?? c.mobile?.light, c.title);
   return out;
 }
